@@ -1,5 +1,6 @@
 import Contact from "@/components/Contact";
 import TracingBeam from "@/components/TracingBeam";
+import GithubIcon from "@/components/svg/GitHubIcon";
 
 const principles = [
   {
@@ -114,6 +115,23 @@ const teamHabits = [
     title: "Small slices, always shippable",
     description:
       "Work lands as vertical slices that each leave the main branch green with one behavior complete. Big-bang merges hide risk until the worst possible moment."
+  }
+];
+
+const extensions = ["MCP servers", "Custom Subagents", "Skills", "Hooks"];
+
+const setupRepos = [
+  {
+    name: "claude-setup",
+    description:
+      "The working agreement itself, plus the rules, hooks, skills, and subagents that back it up. One script installs all of it.",
+    url: "https://github.com/LSleutsky/claude-setup"
+  },
+  {
+    name: "codex-setup",
+    description:
+      "The same system, ported to Codex. Same agreement, same checks, adapted where the two tools differ.",
+    url: "https://github.com/LSleutsky/codex-setup"
   }
 ];
 
@@ -240,13 +258,57 @@ export default function HowIWorkPage() {
         </section>
         {/* Closing */}
         <section className="border-t border-indigo-500/20 py-12">
-          <p className="mb-4 text-lg leading-relaxed text-gray-400">
+          <p className="mb-10 text-lg leading-relaxed text-gray-400">
             {`The tools change every few months, the system doesn't: clear scope, small diffs, enforced checks, and a human who reads everything.`}
           </p>
-          <p className="mb-12 text-sm text-gray-400">
-            Currently in the rotation: Claude Code and Codex, extended with MCP servers, custom
-            subagents, skills, and hooks.
-          </p>
+          <div className="mb-4 flex flex-col gap-3 text-sm text-gray-400 lg:flex-row lg:items-center lg:justify-between">
+            <p>
+              CURRENT ROTATION: <span className="text-cyan-400">CLAUDE CODE + CODEX</span>
+            </p>
+            <ul className="flex flex-wrap gap-2">
+              {extensions.map((extension) => (
+                <li
+                  key={extension}
+                  className="inline-block rounded-lg border border-indigo-500/30 bg-indigo-500/10 px-3 py-1.5 text-sm text-indigo-300 transition-all duration-300 hover:border-indigo-500/60 hover:text-white"
+                >
+                  {extension}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="mb-12 grid gap-4 sm:grid-cols-2">
+            {setupRepos.map((repo) => (
+              <a
+                key={repo.name}
+                className="group border-dark-700 bg-dark-900/50 relative overflow-hidden rounded-xl border p-5 transition-colors hover:border-indigo-500/40"
+                href={repo.url}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span className="mb-2 flex items-center gap-3 font-semibold text-white">
+                  <GithubIcon className="group-hover:text-accent-400 shrink-0 text-gray-400 transition-colors" />
+                  {repo.name}
+                  <svg
+                    aria-hidden="true"
+                    className="group-hover:text-accent-400 ml-auto h-4 w-4 shrink-0 text-gray-400 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M7 7h10v10" />
+                    <path d="M7 17 17 7" />
+                  </svg>
+                </span>
+                <span className="block text-sm leading-relaxed text-gray-400">
+                  {repo.description}
+                </span>
+                <span className="via-accent-500/50 absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+              </a>
+            ))}
+          </div>
           <Contact
             message="Want to see this workflow in action on your next project? Let's build something great together!"
             showHeading={false}
