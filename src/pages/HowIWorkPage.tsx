@@ -92,6 +92,12 @@ const ruleChanges = [
     description:
       "The agreement asks for a small diff. A hook makes it non-negotiable: a turn that adds more than 150 lines, or a third new file, can't end. The agent gets sent back to read its own diff, delete what the task didn't need, and name the requirement behind everything it keeps.",
     rule: "The Stop hook demands this pass when a turn changes more than its budget."
+  },
+  {
+    title: "Rules ship like code",
+    description:
+      "The whole setup lives in a git repo, so every rule has a history. I change it there and rerun one script, which backs up the old version and installs the new one. A skill or agent I delete from the repo disappears from the machine too, so nothing I've retired keeps steering an agent.",
+    rule: "Edit this repo, rerun. Never hand-edit the owned paths."
   }
 ];
 
