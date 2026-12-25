@@ -141,6 +141,27 @@ const setupRepos = [
   }
 ];
 
+const agentStates = [
+  {
+    title: "Working",
+    dotColor: "bg-cyan-400",
+    description:
+      "I leave it alone. The plan is already approved and the hooks check the diff, so there is nothing for me to add until it stops. I can detach and it keeps going."
+  },
+  {
+    title: "Blocked",
+    dotColor: "bg-yellow-400",
+    description:
+      "This one gets me first. The agent hit something it isn't allowed to guess at, like a missing schema or an unclear requirement, and it sits there until I answer."
+  },
+  {
+    title: "Done",
+    dotColor: "bg-emerald-400",
+    description:
+      "Done means ready for me to read, not ready to ship. I go through the diff and the check results, then commit it or send it back."
+  }
+];
+
 const title = "How I Work With AI | Lush Sleutsky";
 const description =
   "How I run coding agents: written rules, automated checks, and nothing merged that I haven't read.";
@@ -282,7 +303,8 @@ export default function HowIWorkPage() {
               ))}
             </ul>
           </div>
-          <div className="mb-12 grid gap-4 sm:grid-cols-2">
+          {/* Agent Setup Repos */}
+          <section className="mb-12 grid gap-4 sm:grid-cols-2">
             {setupRepos.map((repo) => (
               <a
                 key={repo.name}
@@ -314,7 +336,42 @@ export default function HowIWorkPage() {
                 <span className="via-accent-500/50 absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
               </a>
             ))}
-          </div>
+          </section>
+          {/* Parallel Agents */}
+          <section className="mb-12">
+            <h2 className="mb-3 flex items-center gap-3 text-2xl font-bold text-white">
+              <span className="text-indigo-400">{`//`}</span> Several Tasks at Once
+            </h2>
+            <p className="mb-8 text-gray-400">
+              {`I run several agents side by side, Claude Code next to Codex, in `}
+              <a
+                className="text-cyan-400 underline underline-offset-4 transition-colors hover:text-white"
+                href="https://herdr.dev"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                herdr
+              </a>
+              {`, a terminal multiplexer that shows me what state every agent is in. That state decides where I look next.`}
+            </p>
+            <div className="grid gap-4 sm:grid-cols-3">
+              {agentStates.map((state) => (
+                <div
+                  key={state.title}
+                  className="border-dark-700 bg-dark-900/50 hover:border-dark-600 rounded-xl border p-5 transition-colors"
+                >
+                  <h3 className="mb-2 flex items-center gap-2 font-semibold text-white">
+                    <span
+                      aria-hidden="true"
+                      className={`h-2 w-2 shrink-0 rounded-full ${state.dotColor}`}
+                    />
+                    {state.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-gray-400">{state.description}</p>
+                </div>
+              ))}
+            </div>
+          </section>
           <Contact
             message="Want to see this workflow in action on your next project? Let's build something great together!"
             showHeading={false}
