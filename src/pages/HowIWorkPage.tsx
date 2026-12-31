@@ -130,13 +130,13 @@ const setupRepos = [
   {
     name: "claude-setup",
     description:
-      "The working agreement itself, plus the rules, hooks, skills, and subagents that back it up. One script installs all of it.",
+      "The working agreement Claude Code, plus the rules, hooks, skills, and subagents that back it up. One script installs all of it.",
     url: "https://github.com/LSleutsky/claude-setup"
   },
   {
     name: "codex-setup",
     description:
-      "The same system, ported to Codex. Same agreement, same checks, adapted where the two tools differ.",
+      "My global Codex setup for ruthless, independent review of Claude-written code, focused on correctness, simplicity, and eliminating unnecessary complexity.",
     url: "https://github.com/LSleutsky/codex-setup"
   }
 ];
