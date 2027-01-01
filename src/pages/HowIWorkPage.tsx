@@ -130,14 +130,20 @@ const setupRepos = [
   {
     name: "claude-setup",
     description:
-      "The working agreement Claude Code, plus the rules, hooks, skills, and subagents that back it up. One script installs all of it.",
+      "The working agreement for Claude Code, plus the rules, hooks, skills, and subagents that back it up. One script installs all of it.",
     url: "https://github.com/LSleutsky/claude-setup"
   },
   {
     name: "codex-setup",
     description:
-      "My global Codex setup for ruthless, independent review of Claude-written code, focused on correctness, simplicity, and eliminating unnecessary complexity.",
+      "My Codex setup for ruthless, independent review of Claude-written code, focused on correctness, simplicity, and eliminating unnecessary complexity.",
     url: "https://github.com/LSleutsky/codex-setup"
+  },
+  {
+    name: "antigravity-setup",
+    description:
+      "A workflow for Antigravity as an architectural adversary, challenging decisions and suggesting alternate solutions.",
+    url: "https://github.com/LSleutsky/antigravity-setup"
   }
 ];
 
@@ -290,7 +296,8 @@ export default function HowIWorkPage() {
           </p>
           <div className="mb-4 flex flex-col gap-3 text-sm text-gray-400 lg:flex-row lg:items-center lg:justify-between">
             <p>
-              CURRENT ROTATION: <span className="text-cyan-400">CLAUDE CODE + CODEX</span>
+              {`CURRENT ROTATION: `}
+              <span className="text-cyan-400">CLAUDE CODE + CODEX + ANTIGRAVITY</span>
             </p>
             <ul className="flex flex-wrap gap-2">
               {extensions.map((extension) => (
@@ -304,7 +311,7 @@ export default function HowIWorkPage() {
             </ul>
           </div>
           {/* Agent Setup Repos */}
-          <section className="mb-12 grid gap-4 sm:grid-cols-2">
+          <section className="mb-12 grid gap-4 sm:grid-cols-3">
             {setupRepos.map((repo) => (
               <a
                 key={repo.name}
